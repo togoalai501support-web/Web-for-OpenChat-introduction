@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenChat — Auto Cut 專屬 Instagram 自動化私訊與發佈系統</title>
+  <meta
+    name="description"
+    content="OpenChat 是與 Auto Cut 無縫銜接的專屬 Instagram 自動化私訊與發佈系統。觀眾在 Reels 留言指定關鍵字後，即時公開回覆並發送私訊，確認已 Follow 先送出專屬教學連結，全天候自動漲粉與轉化。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle architectural backdrop (60% main canvas layer) -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="studio-lights" aria-hidden="true">
+    <div class="ceiling-led-strip"></div>
+    <div class="spotlight spot-left"><span class="spot-bulb"></span><span class="spot-cone"></span></div>
+    <div class="spotlight spot-center"><span class="spot-bulb"></span><span class="spot-cone"></span></div>
+    <div class="spotlight spot-right"><span class="spot-bulb"></span><span class="spot-cone"></span></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="OpenChat 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5V14.5C20 15.88 18.88 17 17.5 17H10L5.2 20.4C4.67 20.78 4 20.4 4 19.75V6.5Z"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linejoin="round"
+            />
+            <circle cx="9" cy="10.5" r="1.25" fill="currentColor" />
+            <circle cx="12.5" cy="10.5" r="1.25" fill="currentColor" />
+            <circle cx="16" cy="10.5" r="1.25" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">OPENCHAT</span>
+        <span class="brand-badge">IG AUTO-DM ENGINE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#flow">自動化流程</a>
+        <a href="#simulator">互動模擬器</a>
+        <a href="#integration">Auto Cut 銜接</a>
+        <a href="#features">核心優勢</a>
+        <a href="#compare">方案對比</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://automaticflowai.com/auto-cut/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          ← Auto Cut
+        </a>
+        <a href="#simulator" class="btn btn-primary">即時試玩流程</a>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="開啟選單"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="container mobile-drawer-inner">
+        <a href="#flow" class="mobile-link">自動化流程</a>
+        <a href="#simulator" class="mobile-link">互動模擬器</a>
+        <a href="#integration" class="mobile-link">Auto Cut 銜接</a>
+        <a href="#features" class="mobile-link">核心優勢</a>
+        <a href="#compare" class="mobile-link">方案對比</a>
+        <a href="#faq" class="mobile-link">常見問題</a>
+        <div class="mobile-actions">
+          <a href="https://automaticflowai.com/auto-cut/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            ← Auto Cut
+          </a>
+          <a href="#simulator" class="btn btn-primary">即時試玩流程</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section: Sticky Scroll-Zoom Stage -> Title Zooms & Fades -> Clear 3-Scene Animation -->
+    <section class="hero-scroll-stage" id="heroScrollStage">
+      <div class="hero-sticky-viewport">
+        <!-- Layer 0: 3-Scene Sequential OpenChat IG Automation Backdrop -->
+        <div class="oc-engine-bg" aria-hidden="true">
+          <div class="oc-shell" id="ocShell">
+          <!-- Window Topbar -->
+          <div class="oc-shell-bar">
+            <div class="console-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="oc-shell-title">
+              OPENCHAT STUDIO · IG REELS AUTO-REPLY &amp; FOLLOW-GATE DM ENGINE
+            </div>
+            <div class="oc-shell-pills">
+              <span class="oc-pill oc-pill-accent" id="bgTopStatus">SCENE 01 / 03 · 留言關鍵字檢測</span>
+            </div>
+          </div>
+
+          <!-- Sequential 3-Scene Animated Viewport -->
+          <div class="oc-scene-viewport">
+            <!-- SCENE 1: Comments Only -> Highlight Keywords -> Pop Tick -> Auto Reply「已經私信咗」 -->
+            <div class="oc-scene is-active" id="bgScene1">
+              <div class="scene-header">
+                <span class="scene-badge">01 · IG 帖子留言區</span>
+                <span class="scene-status" id="bgS1Status">顯示留言中</span>
+              </div>
+
+              <div class="s1-comments">
+                <div class="s1-item">
+                  <div class="s1-comment-card" data-s1-comment>
+                    <div class="s1-avatar">KH</div>
+                    <div class="s1-content">
+                      <div class="s1-meta">
+                        <strong>@kevin_hk</strong>
+                        <span>剛剛</span>
+                      </div>
+                      <div class="s1-text">想要<mark class="kw-mark">教學</mark>！唔該晒 🙌</div>
+                    </div>
+                    <span class="pop-tick" data-s1-tick>✓</span>
+                  </div>
+                  <div class="s1-reply" data-s1-reply>
+                    <span class="s1-reply-badge">自動公開回覆</span>
+                    <span><strong>@your_studio</strong>：已經私信咗你啦，記得睇 Inbox 👇</span>
+                  </div>
+                </div>
+
+                <div class="s1-item">
+                  <div class="s1-comment-card" data-s1-comment>
+                    <div class="s1-avatar">MD</div>
+                    <div class="s1-content">
+                      <div class="s1-meta">
+                        <strong>@mandy_design</strong>
+                        <span>12秒前</span>
+                      </div>
+                      <div class="s1-text">留言<mark class="kw-mark">教學</mark>求分享 ✨</div>
+                    </div>
+                    <span class="pop-tick" data-s1-tick>✓</span>
+                  </div>
+                  <div class="s1-reply" data-s1-reply>
+                    <span class="s1-reply-badge">自動公開回覆</span>
+                    <span><strong>@your_studio</strong>：已經私信咗你，快啲入去領取！</span>
+                  </div>
+                </div>
+
+                <div class="s1-item">
+                  <div class="s1-comment-card" data-s1-comment>
+                    <div class="s1-avatar">LC</div>
+                    <div class="s1-content">
+                      <div class="s1-meta">
+                        <strong>@leo_creator</strong>
+                        <span>28秒前</span>
+                      </div>
+                      <div class="s1-text">想拎免費<mark class="kw-mark">教學</mark>連結！</div>
+                    </div>
+                    <span class="pop-tick" data-s1-tick>✓</span>
+                  </div>
+                  <div class="s1-reply" data-s1-reply>
+                    <span class="s1-reply-badge">自動公開回覆</span>
+                    <span><strong>@your_studio</strong>：已經私信咗你啦 🚀</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 2: DM Reply from Our Side -->
+            <div class="oc-scene" id="bgScene2">
+              <div class="scene-header">
+                <span class="scene-badge">02 · INSTAGRAM 私訊回覆</span>
+                <span class="scene-status" id="bgS2Status">正在發送私訊</span>
+              </div>
+
+              <div class="s2-dm-window">
+                <div class="s2-dm-peer">
+                  <div class="s1-avatar">KH</div>
+                  <div>
+                    <strong>@kevin_hk</strong>
+                    <span>透過 Reels 留言「教學」觸發私訊</span>
+                  </div>
+                </div>
+
+                <div class="s2-dm-body">
+                  <div class="s2-context-pill">已自動開啟與 @kevin_hk 嘅私訊對話</div>
+
+                  <div class="s2-typing" id="bgS2Typing">
+                    <span></span><span></span><span></span>
+                  </div>
+
+                  <div class="s2-msg-out" id="bgS2Msg1">
+                    <div class="s2-msg-sender">@your_studio（自動私訊回覆）</div>
+                    <div class="s2-msg-bubble">
+                      Hi @kevin_hk！收到你喺 Reels 留言「教學」啦 🙌 我呢邊即刻幫你核對有冇 Follow 帳號，確認後馬上送出專屬教學連結畀你！
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 3: Follow Check (「已追蹤」Button + Pop Tick) -> Send Tutorial Link -->
+            <div class="oc-scene" id="bgScene3">
+              <div class="scene-header">
+                <span class="scene-badge">03 · 確認 FOLLOW &amp; 派發專屬連結</span>
+                <span class="scene-status" id="bgS3Status">檢查追蹤狀態</span>
+              </div>
+
+              <div class="s3-stage">
+                <!-- Sub-stage A: Check Follow & Highlight「已追蹤」+ Pop Tick -->
+                <div class="s3-panel is-sub-active" id="bgS3Follow">
+                  <div class="s3-profile-card">
+                    <div class="s3-profile-left">
+                      <div class="s3-avatar-lg">KH</div>
+                      <div>
+                        <div class="s3-handle">@kevin_hk</div>
+                        <div class="s3-sub">核對是否已追蹤 @your_studio</div>
+                      </div>
+                    </div>
+
+                    <div class="s3-follow-action">
+                      <span class="ig-following-btn" id="bgS3FollowBtn">已追蹤</span>
+                      <span class="pop-tick pop-tick-lg" id="bgS3FollowTick">✓</span>
+                    </div>
+                  </div>
+                  <div class="s3-confirm-bar" id="bgS3ConfirmBar">
+                    系統確認對方已 Follow 帳號 → 準備轉去派發專屬教學連結
+                  </div>
+                </div>
+
+                <!-- Sub-stage B: Send Exclusive Tutorial Link in DM -->
+                <div class="s3-panel" id="bgS3SendLink">
+                  <div class="s3-dm-deliver-card">
+                    <div class="s2-msg-sender">@your_studio · 已確認追蹤，正在送出教學連結</div>
+                    <div class="s3-deliver-bubble">
+                      <p>多謝 Follow！呢條係你專屬嘅完整教學連結，撳入去即刻睇 👇</p>
+                      <div class="bg-dm-link">
+                        <span>automaticflowai.com/guide/openchat</span>
+                        <span class="bg-sent-pill">已送出 ✓</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 3-Part Progress Bar -->
+          <div class="oc-scene-timeline">
+            <div class="oc-tl-step is-active" data-tl-step="0">
+              <span class="tl-num">01</span>
+              <span class="tl-label">留言高亮關鍵字 + ✓ + 自動回覆</span>
+              <span class="tl-bar"><span></span></span>
+            </div>
+            <div class="oc-tl-step" data-tl-step="1">
+              <span class="tl-num">02</span>
+              <span class="tl-label">過場 → 私訊自動回覆對方</span>
+              <span class="tl-bar"><span></span></span>
+            </div>
+            <div class="oc-tl-step" data-tl-step="2">
+              <span class="tl-num">03</span>
+              <span class="tl-label">過場 → 「已追蹤」✓ → 派教學連結</span>
+              <span class="tl-bar"><span></span></span>
+            </div>
+          </div>
+
+          <!-- Clean Text-Free Cursor Pointer -->
+          <div class="bg-cursor" id="bgAgentCursor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 3L19 10.5L12.4 12.6L9.8 19.5L5 3Z"
+                fill="currentColor"
+                stroke="#0F141C"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 1: Radial Dark Vignette for Crisp Typography Contrast -->
+      <div class="hero-vignette" id="heroVignette" aria-hidden="true"></div>
+
+      <!-- Layer 2: Centered Editorial Hero Foreground (positioned higher, zooms & fades on scroll) -->
+      <div class="container hero-foreground" id="heroForeground">
+        <div class="hero-kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>OPENCHAT · AUTO CUT 專屬增長引擎</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-line-nowrap">觀眾喺 Reels 一留言關鍵字，</span><br />
+          <span class="hero-serif text-accent">由公開回覆到漲粉派連結</span><br />
+          <span class="hero-serif text-accent hero-line-nowrap">全自動運作。</span>
+        </h1>
+
+        <p class="hero-desc">
+          專為創作者與企業打造 <strong>OpenChat</strong> IG 自動化私訊系統，自動 <strong>公開回覆並發送私訊</strong>，確認對方已 <strong>Follow</strong> 先派發專屬教學連結。
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-val">$0 月費</div>
+            <div class="metric-label">零第三方訂閱陷阱</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">&lt; 3 秒</div>
+            <div class="metric-label">即時公開回覆 + 私訊</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">真 Follow 鎖</div>
+            <div class="metric-label">確認已追蹤先派連結</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary btn-lg">親手試玩互動模擬器 →</a>
+          <a href="#flow" class="btn btn-ghost btn-lg">睇 4 步運作機制</a>
+        </div>
+      </div>
+
+      <!-- Subtle scroll indicator visible while viewing clear background animation -->
+      <div class="scroll-cue" id="heroScrollCue" aria-hidden="true">
+        <span>繼續向下瀏覽功能介紹 ↓</span>
+      </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 4-Stage Interactive Automation Pipeline -->
+    <section class="section" id="flow">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">4-STAGE AUTOMATION PIPELINE</div>
+          <h2 class="section-title">由觀眾留言到自動漲粉，四步全自動接力</h2>
+          <p class="section-subtitle">
+            唔使人手盯住手機覆留言，亦唔使學複雜流程圖。點擊以下任何一個節點，睇清楚 OpenChat 每一步點樣幫你把流量變成真實追蹤者。
+          </p>
+        </div>
+
+        <!-- 4 Clickable Step Cards (Click any card to open detail modal) -->
+        <div class="flow-nodes" aria-label="OpenChat 自動化四個階段">
+          <button type="button" class="flow-node" data-step="0">
+            <div class="node-top">
+              <span class="node-num">01</span>
+              <span class="node-tag">KEYWORD DETECT</span>
+            </div>
+            <span class="node-title">Reels 關鍵字偵測</span>
+            <span class="node-brief">精準捕捉留言關鍵字，零延遲啟動自動化流程</span>
+            <span class="node-cta">查看詳情 →</span>
+          </button>
+
+          <button type="button" class="flow-node" data-step="1">
+            <div class="node-top">
+              <span class="node-num">02</span>
+              <span class="node-tag">PUBLIC REPLY</span>
+            </div>
+            <span class="node-title">即時公開回覆拉互動</span>
+            <span class="node-brief">自然口語回覆「已經私信咗」，同步推高 Reels 互動率</span>
+            <span class="node-cta">查看詳情 →</span>
+          </button>
+
+          <button type="button" class="flow-node" data-step="2">
+            <div class="node-top">
+              <span class="node-num">03</span>
+              <span class="node-tag">FOLLOW GATE</span>
+            </div>
+            <span class="node-title">真・追蹤狀態核對</span>
+            <span class="node-brief">即時檢查對方係咪已 Follow，實打實漲粉唔會白嫖</span>
+            <span class="node-cta">查看詳情 →</span>
+          </button>
+
+          <button type="button" class="flow-node" data-step="3">
+            <div class="node-top">
+              <span class="node-num">04</span>
+              <span class="node-tag">LINK DELIVERY</span>
+            </div>
+            <span class="node-title">派發專屬教學連結</span>
+            <span class="node-brief">確認追蹤即秒速送出專屬連結，24/7 全天候轉化</span>
+            <span class="node-cta">查看詳情 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Stage Step Detail Modal -->
+    <div class="flow-modal-backdrop" id="flowModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="inspTitle">
+      <div class="flow-modal">
+        <div class="flow-modal-topbar">
+          <div class="flow-modal-tabs" role="tablist" aria-label="切換自動化步驟">
+            <button type="button" class="modal-tab is-active" data-modal-step="0">01 關鍵字偵測</button>
+            <button type="button" class="modal-tab" data-modal-step="1">02 公開回覆</button>
+            <button type="button" class="modal-tab" data-modal-step="2">03 Follow 驗證</button>
+            <button type="button" class="modal-tab" data-modal-step="3">04 派發連結</button>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeFlowModal" aria-label="關閉視窗">
+            ESC ×
+          </button>
+        </div>
+
+        <div class="flow-inspector flow-modal-body" id="flowInspector">
+          <div class="inspector-copy">
+            <div class="inspector-badges">
+              <span class="step-pill" id="inspStepPill">STEP 01 · 關鍵字偵測</span>
+              <span class="mono-chip" id="inspTag">WEBHOOK &lt; 0.5s</span>
+            </div>
+            <h3 class="inspector-title" id="inspTitle">精準捕捉 Reels 留言，零延遲啟動流程</h3>
+            <p class="inspector-desc" id="inspDesc">
+              只要觀眾喺你指定嘅 Reels 下面留言關鍵字（支援模糊比對同多組同義詞），OpenChat 會透過官方 API 即時收到通知並啟動私訊任務，凌晨爆片都唔會漏接任何一個潛在客戶。
+            </p>
+
+            <div class="inspector-boxes">
+              <div class="info-box">
+                <div class="info-box-label">你需要做</div>
+                <p id="inspUserAction">出片時講一句關鍵字（例如「教學」），完全唔使手動睇留言。</p>
+              </div>
+              <div class="info-box info-box-accent">
+                <div class="info-box-label text-accent">OPENCHAT 自動執行</div>
+                <ul class="info-list" id="inspAutoList">
+                  <li>24/7 監聽指定 Reels 或全帳號留言事件</li>
+                  <li>支援多組關鍵字與容錯比對，唔怕觀眾打錯字</li>
+                  <li>自動過濾重複洗版留言，避免誤觸發騷擾</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="inspector-footer">
+              <div class="inspector-tags" id="inspTags">
+                <span class="pill-tag">官方 Meta API</span>
+                <span class="pill-tag">多關鍵字比對</span>
+                <span class="pill-tag">防洗版保護</span>
+              </div>
+              <div class="inspector-nav">
+                <button type="button" class="btn btn-ghost btn-sm" id="prevStepBtn">← 上一步</button>
+                <button type="button" class="btn btn-primary btn-sm" id="nextStepBtn">下一步 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-preview" id="inspPreview">
+            <!-- Rendered by script.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Interactive Follow-Gate DM Sandbox -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">INTERACTIVE SANDBOX</div>
+          <h2 class="section-title">親手試玩一次：OpenChat 點樣幫你「先漲粉、後派連結」</h2>
+          <p class="section-subtitle">
+            揀一個觸發關鍵字，再切換觀眾「未 Follow」或者「已 Follow」狀態，睇下 OpenChat 點樣即時自動分流處理。
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Left Controls -->
+          <div class="sim-controls">
+            <div class="control-block">
+              <label class="control-label">1. 選擇 Reels 觸發關鍵字</label>
+              <div class="kw-pills" id="kwPills">
+                <button type="button" class="kw-pill is-active" data-keyword="教學">「教學」</button>
+                <button type="button" class="kw-pill" data-keyword="模板">「模板」</button>
+                <button type="button" class="kw-pill" data-keyword="清單">「清單」</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label">2. 模擬觀眾追蹤狀態</label>
+              <div class="seg-control" id="followSeg">
+                <button type="button" class="seg-btn is-active" data-follow="false">
+                  未 Follow（觸發漲粉驗證）
+                </button>
+                <button type="button" class="seg-btn" data-follow="true">
+                  已 Follow（即時派發連結）
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" id="runSimBtn">
+                模擬觀眾留言觸發 ▶
+              </button>
+              <button type="button" class="btn btn-ghost" id="resetSimBtn">重設</button>
+            </div>
+
+            <!-- Live Backend Event Log -->
+            <div class="event-log-card">
+              <div class="event-log-head">
+                <span class="mono-label">OPENCHAT EVENT STREAM</span>
+                <span class="mono-chip" id="simStatusChip">READY</span>
+              </div>
+              <ul class="event-log-list" id="simLog">
+                <li class="log-muted">等待觸發：點擊上方按鈕模擬觀眾喺 Reels 留言...</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Phone Mockup -->
+          <div class="sim-phone-wrap">
+            <div class="ig-phone">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="phone-tabs">
+                <button type="button" class="phone-tab is-active" data-view="comments" id="tabComments">
+                  Reels 留言區
+                </button>
+                <button type="button" class="phone-tab" data-view="dm" id="tabDm">
+                  Instagram 私訊 <span class="dm-unread-dot" id="dmDot" hidden></span>
+                </button>
+              </div>
+
+              <!-- View 1: Reels Comments -->
+              <div class="phone-screen" id="viewComments">
+                <div class="reels-mini-card">
+                  <div class="reels-badge">REELS · 00:58</div>
+                  <div class="reels-caption">
+                    <strong>@your_studio</strong> 用 AI 60 秒自動剪好一條高清 Reels！留言 <span class="text-accent" id="captionKw">「教學」</span> 即刻領取完整設定指南 👇
+                  </div>
+                </div>
+
+                <div class="comment-thread" id="phoneComments">
+                  <div class="comment-item is-dim">
+                    <div class="avatar-sm">AL</div>
+                    <div>
+                      <span class="c-user">alex_hk</span>
+                      <p>好實用！已收藏 🔥</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 2: Instagram DM -->
+              <div class="phone-screen" id="viewDm" hidden>
+                <div class="dm-header">
+                  <div class="avatar-sm avatar-accent">OC</div>
+                  <div>
+                    <div class="dm-name">@your_studio</div>
+                    <div class="dm-sub">OpenChat 自動私訊已啟用</div>
+                  </div>
+                </div>
+
+                <div class="dm-thread" id="phoneDm">
+                  <div class="dm-empty">尚未收到私訊，請先喺左側模擬留言觸發。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Seamless Auto Cut Integration -->
+    <section class="section" id="integration">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">SEAMLESS ECOSYSTEM · AUTO CUT × OPENCHAT</div>
+          <h2 class="section-title">同 Auto Cut 原生打通：出片、發佈、自動私訊一條龍</h2>
+          <p class="section-subtitle">
+            唔使喺剪片軟件匯出、手動上傳 Instagram、再去 ManyChat 搵返條片嚟綁定關鍵字。Auto Cut 出完片交畀 OpenChat，全程一句指令自動完成。
+          </p>
+        </div>
+
+        <div class="bridge-grid">
+          <!-- Auto Cut Node -->
+          <div class="bridge-card bridge-card-autocut">
+            <div class="bridge-card-head">
+              <span class="family-dot family-dot-amber" aria-hidden="true"></span>
+              <span class="mono-label">UPSTREAM · PRODUCTION</span>
+            </div>
+            <h3>Auto Cut 自動製片</h3>
+            <p>
+              一句指令完成選題寫稿、60 FPS 動畫剪輯、廣播級混音與封面生成，等你確認預覽點頭即自動排程發佈。
+            </p>
+            <div class="bridge-chips">
+              <span class="pill-tag">講稿與字幕</span>
+              <span class="pill-tag">60 FPS 成片</span>
+              <span class="pill-tag">一鍵確認上架</span>
+            </div>
+          </div>
+
+          <!-- Connector -->
+          <div class="bridge-connector" aria-hidden="true">
+            <div class="connector-line"></div>
+            <div class="connector-pill">自動同步發佈 + 綁定規則</div>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- OpenChat Node -->
+          <div class="bridge-card bridge-card-openchat">
+            <div class="bridge-card-head">
+              <span class="family-dot family-dot-mint" aria-hidden="true"></span>
+              <span class="mono-label text-accent">DOWNSTREAM · GROWTH &amp; DM</span>
+            </div>
+            <h3>OpenChat 自動發佈與私訊</h3>
+            <p>
+              承接 Auto Cut 上架嘅 Reels，自動掛載指定關鍵字、隨機公開回覆、Follow-Gate 驗證與教學連結，零手動設定即刻開跑。
+            </p>
+            <div class="bridge-chips">
+              <span class="pill-tag pill-tag-accent">自動綁定 Reels</span>
+              <span class="pill-tag pill-tag-accent">真 Follow 漲粉鎖</span>
+              <span class="pill-tag pill-tag-accent">24/7 自動派連結</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 6 Core Advantages Grid -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">CORE CAPABILITIES</div>
+          <h2 class="section-title">專為高轉化創作者設計嘅六大核心保障</h2>
+          <p class="section-subtitle">
+            唔只係「自動覆字」咁簡單，每一個細節都圍繞住演算法互動、真實漲粉同零維護成本打磨。
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feat-card">
+            <div class="feat-value">$0 月費</div>
+            <h3>擺脫按人數加價陷阱</h3>
+            <p>
+              唔同傳統第三方工具按聯絡人數收月費，就算你條 Reels 突然爆到十萬瀏覽、幾千人留言，系統照常運作，唔會突然收你升級費。
+            </p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-value">真・追蹤鎖</div>
+            <h3>確認已 Follow 先送出連結</h3>
+            <p>
+              透過官方 API 即時核對對方係咪真係追蹤咗你。未 Follow 會禮貌引導追蹤並提供一鍵重試按鈕，杜絕「白嫖連結」，實打實漲粉。
+            </p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-value">雙軌回覆</div>
+            <h3>公開留言 + 私訊同步推流</h3>
+            <p>
+              觀眾一留言，系統會自動喺留言區隨機揀選自然文案公開回覆，同時秒速發送 DM。既提升 Reels 互動權重，又即時接住轉化意圖。
+            </p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-value">一句設定</div>
+            <h3>告別複雜流程圖介面</h3>
+            <p>
+              唔使再喺密密麻麻嘅節點畫布拉線除錯。你只需要講清楚「關鍵字係咩、送邊條連結」，OpenChat 自動配置好整套規則。
+            </p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-value">24/7 不漏單</div>
+            <h3>全天候自動發佈與轉化</h3>
+            <p>
+              無論係深夜出片定週末流量爆發，系統全天候即時響應，自動派發教學文章、免費模板、預約連結或者產品頁面。
+            </p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-value">安全可控</div>
+            <h3>官方合規介面，隨時開關</h3>
+            <p>
+              完全依循 Meta 官方授權機制運作，內建頻率保護與防洗版機制。所有回覆文案、關鍵字同開關狀態全部由你隨時掌控。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Comparison Table -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">SYSTEM COMPARISON</div>
+          <h2 class="section-title">OpenChat vs 傳統第三方自動私訊工具</h2>
+          <p class="section-subtitle">
+            同樣做到留言自動私訊，點解 Auto Cut 用家會選擇原生整合嘅 OpenChat？一眼睇清分別。
+          </p>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>ManyChat（傳統第三方工具）</th>
+                <th class="col-highlight">OpenChat（Auto Cut 專屬系統）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>收費模式</td>
+                <td>免費版有上限，聯絡人一多每月收費不斷上升</td>
+                <td class="col-highlight">零額外訂閱月費，爆片高流量都唔怕被加價</td>
+              </tr>
+              <tr>
+                <td>設定方式</td>
+                <td>每出一條新片都要手動登入後台拉流程圖綁定</td>
+                <td class="col-highlight">與 Auto Cut 無縫銜接，一句指令自動綁定上架</td>
+              </tr>
+              <tr>
+                <td>Follow 漲粉驗證</td>
+                <td>多數需付費版先解鎖，設定步驟繁瑣</td>
+                <td class="col-highlight">原生內建真・Follow 驗證，確認已追蹤先送出連結</td>
+              </tr>
+              <tr>
+                <td>公開留言互動</td>
+                <td>需另外手動配置多組回覆文案</td>
+                <td class="col-highlight">自動生成自然變化嘅公開回覆，順手推高 Reels 互動率</td>
+              </tr>
+              <tr>
+                <td>數據與控制權</td>
+                <td>綁定第三方 SaaS 平台，受限於平台規則與方案</td>
+                <td class="col-highlight">專屬自動化系統，規則、文案與開關完全自主掌控</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: FAQ Accordion -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <div class="section-kicker">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">常見問題</h2>
+          <p class="section-subtitle">
+            關於帳號安全、Follow 驗證機制同 Auto Cut 整合方式，呢度有最直接嘅答案。
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>觀眾如果未 Follow 就留言關鍵字，OpenChat 會點處理？</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                系統會即時檢查對方嘅追蹤狀態。如果未 Follow，私訊會先禮貌提醒佢點入主頁追蹤，並附上一個「我已 Follow，重新領取」按鈕；只要對方追蹤後再㩒一下，系統會即時再次核對並即刻送出專屬教學連結。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>使用 OpenChat 自動覆留言同發私訊，會唔會影響 IG 帳號安全？</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                唔會。OpenChat 透過 Meta 官方授權 API 運作，並內建防重複洗版與自然文案變化機制，唔會進行任何違規爬蟲或非授權模擬操作，確保帳號長期安全穩定。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>每出一條新 Reels，係咪要重新入後台設定一次？</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                唔需要！OpenChat 同 Auto Cut 原生打通。當 Auto Cut 幫你剪好片並準備發佈時，你只要講明關鍵字同要派發嘅教學連結，OpenChat 就會喺影片上架嗰一刻自動完成綁定同啟用。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>除咗送教學連結，仲可以配合邊啲轉化場景？</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                任何需要透過 Reels 導流嘅場景都適用，包括派發 Notion 免費模板、PDF 懶人包、YouTube 完整教學、預約諮詢頁面、優惠碼或者專屬活動報名表。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Box -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <div class="section-kicker">READY TO GROW 24/7</div>
+            <h2>讓每一條 Reels 嘅流量，都自動轉化成真實追蹤者</h2>
+            <p>
+              Auto Cut 幫你高效出片，OpenChat 幫你接住每一個留言與私訊轉化。立即試玩上方互動模擬器，或者返回了解 Auto Cut 完整製片產線。
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="#simulator" class="btn btn-primary btn-lg">再試玩互動模擬器</a>
+            <a href="https://automaticflowai.com/auto-cut/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">
+              了解 Auto Cut 製片系統
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>OPENCHAT</strong>
+        <span aria-hidden="true">·</span>
+        <span>Auto Cut 專屬 Instagram 自動化私訊與發佈系統</span>
+      </div>
+      <div class="footer-meta">REELS KEYWORD → PUBLIC REPLY → FOLLOW GATE → AUTO DM</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
